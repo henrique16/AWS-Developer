@@ -5,4 +5,5 @@ class List_Products():
     self.repository = repository
 
   async def execute(self):
-    return self.repository.list_products()
+    products = await self.repository.list_products()
+    return products
