@@ -1,13 +1,17 @@
 from product.Product_Category import Product_Category
 from product.Product_DS import Product_DS
-from product.Product_Repository import Repository_Product_Category, Repository_Product_Query, Repository_Product_List
+from product.Product_Repository import (
+  Product_List,
+  Product_Query,
+  Product_List_By_Category
+)
 
 PRODUCTS = {
   "product_1": Product_DS(id="product_1", description="Description of Product 1", price=100, category=Product_Category.ELECTRONICS),
   "product_2": Product_DS(id="product_2", description="Description of Product 2", price=200, category=Product_Category.CLOTHING)
 }
 
-class Product_Repository_Mock(Repository_Product_Category, Repository_Product_Query, Repository_Product_List):
+class Product_Repository_Mock(Product_List, Product_Query, Product_List_By_Category):
   async def list_all(self) -> list[Product_DS]:
     return [product for product in PRODUCTS.values()]
 
