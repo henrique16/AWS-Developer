@@ -5,12 +5,12 @@ from product.Product_Category import Product_Category
 from test.product.Product_Repository_Mock import Product_Repository_Mock
 import asyncio
 
-async def main():
-  product_repository = Product_Repository_Mock()
-  list_product = List_Products(product_repository)
-  get_product = Get_Product(product_repository)
-  get_product_by_category = Get_Product_By_Category(product_repository)
+product_repository = Product_Repository_Mock()
+list_product = List_Products(product_repository)
+get_product = Get_Product(product_repository)
+get_product_by_category = Get_Product_By_Category(product_repository)
 
+async def main():
   try:
     products = await list_product.execute()
     print(products)

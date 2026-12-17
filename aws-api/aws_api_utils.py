@@ -1,6 +1,6 @@
 import json
 
-def create_response(status_code, body):
+def create_default_response(status_code, body):
   return {
     "statusCode": status_code,
     "headers": {

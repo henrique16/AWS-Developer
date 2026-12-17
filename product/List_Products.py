@@ -1,7 +1,7 @@
-from .Product_Repository import Repository_Product_List
+from .Product_Repository import Product_List
 
 class List_Products():
-  def __init__(self, repository: Repository_Product_List):
+  def __init__(self, repository: Product_List):
     self.repository = repository
 
   async def execute(self):

@@ -1,8 +1,8 @@
 from .Product_DS import Product_DS
-from .Product_Repository import Repository_Product_Query
+from .Product_Repository import Product_Query
 
 class Get_Product():
-  def __init__(self, repository: Repository_Product_Query):
+  def __init__(self, repository: Product_Query):
     self.repository = repository
 
   async def execute(self, id: str) -> Product_DS | None:
