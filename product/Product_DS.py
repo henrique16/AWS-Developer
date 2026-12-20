@@ -7,3 +7,6 @@ class Product_DS:
   description: str
   price: float
   category: Product_Category
+
+  def to_dict(self):
+    return self.__dict__

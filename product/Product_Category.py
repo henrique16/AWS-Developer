@@ -6,3 +6,6 @@ class Product_Category(Enum):
   FOOD = "food"
   BOOKS = "books"
   OTHER = "other"
+
+  def get_value(self):
+    return self.value

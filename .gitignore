@@ -3,3 +3,4 @@ aws
 awscliv2.zip
 **/*__pycache__
 **/*.env
+.lambda-bundle

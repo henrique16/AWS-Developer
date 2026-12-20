@@ -1,0 +1,7 @@
+Get credentials:
+aws sts get-caller-identity
+
+Stack status:
+aws cloudformation describe-stacks --query "Stacks[].[StackName,StackStatus]" --output table
+
+

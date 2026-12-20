@@ -1,0 +1,28 @@
+AWS API Gateway Setup:
+mkdir product-api && cd product-api
+cdk init app --language python
+pip install -r requirements.txt
+
+Bootstrap(once):
+cdk bootstrap aws://ACCOUNT-NUMBER/REGION
+
+Synthesize(convert AWS CDK code to CloudFormation without deploy):
+cdk synth ProductApiStack
+
+Deploy:
+cdk deploy ProductApiStack
+-retorna a url da api
+
+Quick update for code changes:
+cdk deploy ProductApiStack --hotswap
+
+View deployed stacks:
+cdk list
+
+API URL:
+aws cloudformation describe-stacks --stack-name ProductApiStack \
+  --query 'Stacks[0].Outputs[?OutputKey==`ProductsApiUrl`].OutputValue' \
+  --output text
+
+Remove all deployed resources:
+cdk destroy ProductApiStack

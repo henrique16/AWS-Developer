@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import os
 import aws_cdk as cdk
 from product_api.product_api_stack import ProductApiStack
 
