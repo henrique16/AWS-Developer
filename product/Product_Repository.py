@@ -13,3 +13,11 @@ class Product_Query(Protocol):
 class Product_List_By_Category(Protocol):
   async def get_by_category(self, category: Product_Category) -> list[Product_DS]:
     ...
+
+class Product_Save(Protocol):
+  async def save(self, product: Product_DS) -> Product_DS:
+    ...
+
+class Product_Delete(Protocol):
+  async def delete(self, id: str) -> None:
+    ...
