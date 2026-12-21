@@ -1,0 +1,16 @@
+For comprehensive observability for serverless applications including metrics, logs, and distributed tracing, 
+see Amazon CloudWatch User Guide.
+-https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+
+For performance analysis and debugging for serverless architectures, see AWS X-Ray Developer Guide.
+-https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+
+For OpenTelemetry-based application monitoring, service maps, and SLOs with CloudWatch, see CloudWatch Application Signals.
+-https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+
+For design principles and best practices for serverless application architecture, see Serverless Applications Lens.
+-https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html
+
+For advanced techniques for production monitoring, alerting, and incident response, see Monitoring and 
+troubleshooting Lambda applications.
+-https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html

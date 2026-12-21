@@ -1,0 +1,13 @@
+For industry standards and patterns for designing maintainable, scalable REST APIs, see REST API Tutorial.
+-https://restfulapi.net/
+
+For comprehensive reference on HTTP status codes and their correct usage, see HTTP response status codes (MDN).
+-https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+
+For advanced validation strategies for production APIs including schema validation and business rule enforcement, 
+see JSON Schema validation.
+-https://json-schema.org/
+
+For authentication, authorization, and security patterns for production REST APIs, 
+see Open Web Application Security Project (OWASP) API Security.
+-https://owasp.org/projects/api-security-project

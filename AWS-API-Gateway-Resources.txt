@@ -1,0 +1,12 @@
+For complete guide to REST API design, deployment stages, and integration patterns, 
+see Amazon API Gateway Developer Guide.
+-https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+
+For security, performance, and cost optimization strategies for production APIs, see Best practices for REST APIs.
+-https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-develop.html
+
+For industry-standard API documentation and contract-first development, see OpenAPI Specification.
+-https://swagger.io/specification/
+
+For advanced caching strategies for improved performance and reduced backend load, see API Gateway caching.
+-https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html

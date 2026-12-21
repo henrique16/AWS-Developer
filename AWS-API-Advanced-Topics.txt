@@ -1,0 +1,14 @@
+For authentication, authorization, and security best practices for production APIs, see Security in Amazon API Gateway.
+-https://docs.aws.amazon.com/apigateway/latest/developerguide/security.html
+
+For asynchronous processing patterns with Lambda and event sources, see Using AWS Lambda with other services.
+-https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html
+
+For global API deployment strategies for high availability and performance, see Multi-Region deployment.
+-https://aws.amazon.com/pt/builders-library/automating-safe-hands-off-deployments/
+
+For collection of serverless architecture patterns and best practices, see Serverless Patterns Collection.
+-https://serverlessland.com/patterns
+
+For advanced throttling and rate limiting strategies for production APIs, see API Gateway throttling.
+-https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html

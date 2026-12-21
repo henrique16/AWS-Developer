@@ -1,0 +1,11 @@
+For infrastructure as code using familiar programming languages, see AWS CDK Developer Guide.
+-https://docs.aws.amazon.com/cdk/v2/guide/home.html
+
+For Python-specific AWS CDK constructs and patterns for serverless applications, see AWS CDK Python Reference.
+-https://docs.aws.amazon.com/cdk/api/v2/?lang=python
+For understanding the underlying infrastructure that AWS CDK generates, see AWS CloudFormation Best Practices.
+-https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.html
+
+For alternative framework for building serverless applications, 
+see AWS Serverless Application Model (AWS SAM) Developer Guide.
+-https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html

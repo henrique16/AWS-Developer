@@ -1,0 +1,14 @@
+For comprehensive documentation on serverless function development, including event handling, 
+performance optimization, and security best practices, see AWS Lambda Developer Guide:
+-https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+
+For performance optimization, error handling, and architectural patterns for production serverless applications, 
+see Best practices for working with AWS Lambda functions:
+-https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+
+For advanced utilities for observability, validation, and operational excellence in Lambda functions, 
+see AWS Lambda Powertools:
+-https://docs.aws.amazon.com/powertools/python/latest/
+
+For understanding Lambda service internals and execution model, see Lambda execution environment
+-https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html

@@ -1,0 +1,11 @@
+For automated deployment pipelines for serverless applications, see GitHub Actions for AWS.
+-https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+
+For native AWS CI/CD service for serverless application deployment, see AWS CodePipeline User Guide.
+-https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+
+For comprehensive testing approaches for serverless applications, see Testing serverless applications.
+-https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html
+
+For zero-downtime deployment strategies for production APIs, see Blue-green deployments with Lambda.
+-https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html

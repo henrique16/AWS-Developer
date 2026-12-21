@@ -1,0 +1,7 @@
+For agentic, spec-driven AI-assisted development with automated code reviews, unit test generation, 
+and security scanning, see the Kiro documentation.
+-https://kiro.dev/docs/
+
+For an overview of the Model Context Protocol and how AI assistants connect to external tools and data, see 
+the Model Context Protocol documentation.
+-https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
