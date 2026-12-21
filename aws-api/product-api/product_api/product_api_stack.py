@@ -30,26 +30,19 @@ class ProductApiStack(Stack):
       handler="get_products.handler",
     )
 
-    #self.get_product = aws_lambda.Function(
-    #  self, "GetProduct",
-    #  runtime=runtime,
-    #  code=code,
-    #  handler="get_product.handler"
-    #)
-#
-    #self.get_products_by_category = aws_lambda.Function(
-    #  self, "GetProductsByCategory",
-    #  runtime=runtime,
-    #  code=code,
-    #  handler="get_products_by_category.handler"
-    #)
-
-    self.options = aws_lambda.Function(
-      self, "Options",
+    self.get_product = aws_lambda.Function(
+      self, "GetProduct",
       runtime=runtime,
       code=code,
-      handler="options.handler"
+      handler="get_product.handler"
     )
+
+    #self.options = aws_lambda.Function(
+    #  self, "Options",
+    #  runtime=runtime,
+    #  code=code,
+    #  handler="options.handler"
+    #)
 
     api = aws_apigateway.RestApi(
       self, "ProductsAPI",
@@ -58,11 +51,9 @@ class ProductApiStack(Stack):
 
     products = api.root.add_resource("products")
     products.add_method("GET", aws_apigateway.LambdaIntegration(self.get_products))
-    products.add_method("OPTIONS", aws_apigateway.LambdaIntegration(self.options))
     
-    #product_id = products.add_resource("{id}")
-    #product_id.add_method("GET", aws_apigateway.LambdaIntegration(self.get_product))
-    #product_id.add_method("OPTIONS", aws_apigateway.LambdaIntegration(self.options))
+    product_id = products.add_resource("{id}")
+    product_id.add_method("GET", aws_apigateway.LambdaIntegration(self.get_product))
 
     CfnOutput(self, "ProductsApiUrl", value=api.url)
 

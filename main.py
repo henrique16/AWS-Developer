@@ -12,12 +12,9 @@ get_product = Get_Product(_product_repository).execute
 get_product_by_category = Get_Product_By_Category(_product_repository).execute
 
 async def main():
-  def get_dict_product(product: Product_DS):
-    return {**product.to_dict(), "category": product.category.get_value()}
-    
-  products = await list_product()
-  dict_product_list = [get_dict_product(product) for product in products]
-  print(dict_product_list)
-
+  a = {}
+  keys = list(a.keys())
+  key = keys[0] if keys else ""
+  print(key)
 if __name__ == "__main__":
   asyncio.run(main())

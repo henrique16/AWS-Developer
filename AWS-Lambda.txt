@@ -1,0 +1,32 @@
+Lambda event(request):
+{
+  "httpMethod": "GET",
+  "path": "/products/prod_123",
+  "pathParameters": {"id": "prod_123"},
+  "queryStringParameters": {"category": "Electronics"},
+  "headers": {"Content-Type": "application/json"},
+  "body": null
+}
+
+Include CORS headers in every response:
+{
+  "statusCode": status_code,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization"
+  },
+  "body": json.dumps(body) if body else ""
+}
+
+OPTIONS request:
+{
+  "statusCode": 200,
+  "headers": {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization"
+  },
+  "body": ""
+}

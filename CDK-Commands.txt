@@ -11,7 +11,7 @@ cdk synth ProductApiStack
 
 Deploy:
 cdk deploy ProductApiStack
--retorna a url da api
+-it returns API url
 
 Quick update for code changes:
 cdk deploy ProductApiStack --hotswap
