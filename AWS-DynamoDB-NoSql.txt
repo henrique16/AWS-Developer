@@ -1,0 +1,90 @@
+Design:
+-identify all access patterns first
+-avoid scan operation
+-use composite keys strategically(combine partition and sort keys to support range queries and hierarchical data)
+-plan for secondary indexes
+-model for your queries(denormalize data and duplicate attributes to optimize for read patterns)
+
+Best practices:
+-https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql-B.html
+
+To view and validate data model before implementation:
+-https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html
+
+Partition key:
+-determines which partition stores the item
+-provides direct access to a item
+-distributes data evenly across partitions
+
+Sort key:
+-composite primary keys(optional)
+
+Unique identification:
+-avoid collisions(unique key for an item)
+-primary key
+
+Secondary indexes:
+-query by no primary key(query by category of product)
+Local Secondary Indexes (LSI):
+-uses the same partitionkey but different sort key
+Global Secondary Indexes (GSI):
+-uses completely different patition and sort key
+
+Schema flexibility:
+-items in the same table can have different attributes
+
+Tables, Items and Attributes:
+-Collection of related data items, indivudual record(row) and data field within each item(column)
+
+Attribute definition:
+-only partition key requires explicit type definition
+
+Table configuration (defined in CDK infrastructure)
+  table_name = 'Products'
+  partition_key = 'id'  # String type
+  billing_mode = 'PAY_PER_REQUEST'  # Automatic scaling
+
+Item example:
+  {
+    'id': 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+    'title': 'Wireless Headphones',
+    'category': 'Electronics',
+    'description': 'High-quality wireless headphones with noise cancellation',
+    'price': Decimal('199.99'),
+    'created_at': '2024-01-15T10:30:00Z',
+    'updated_at': '2024-01-15T10:30:00Z',
+    'created_by': 'arn:aws:iam::123456789012:user/admin',
+    'updated_by': 'arn:aws:iam::123456789012:user/admin'
+  }
+
+Item structure characteristics:
+-Unique ID: UUID format prevents collisions between products
+-Flexible schema: Different products can have different optional attributes
+-Scalar category: A single string value keeps Global Secondary Index queries by category efficient. 
+ Products that need multiple categories use patterns covered in the DynamoDB best practices documentation.
+-Decimal for price: Precise monetary calculations without floating-point errors
+-Audit timestamps: ISO 8601 timestamps track when items are created and modified for troubleshooting and compliance
+-User tracking: AWS Identity and Access Management (IAM) Amazon Resource Names (ARNs) or 
+ user identifiers record who created and modified each item for auditing purposes
+-Category GSI: A Global Secondary Index on category supports efficient queries by category 
+without scanning the entire table
+
+SDK boto3 code example:
+  import boto3
+
+  # Initialize DynamoDB resource
+  dynamodb = boto3.resource('dynamodb')
+
+  # Get reference to Products table
+  table = dynamodb.Table('Products')
+
+-get_item(): Retrieve a single item by primary key
+-update_item(): Modify specific attributes of an existing item using UpdateExpression
+-delete_item(): Remove an item from the table
+-scan(): Read all items in the table (with optional filtering)
+-query(): Efficiently retrieve items based on partition key or secondary index
+
+Pagination for large result sets:
+-DynamoDB limits query and scan results to 1MB per request. For large result sets, you must implement 
+ pagination using the LastEvaluatedKey returned in responses. Your basic product catalog doesn't require 
+ pagination initially, but production applications with thousands of items need this pattern.
