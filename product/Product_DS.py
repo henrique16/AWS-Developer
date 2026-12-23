@@ -10,8 +10,13 @@ class Product_DS:
   category: Product_Category
 
   def to_dict(self):
-    return self.__dict__
+    return {**self.__dict__, "category": self.category.get_value()}
 
   @classmethod
   def from_dict(cls, data: dict) -> Product_DS:
-    return cls(**data)
+    known = Product_DS.__dataclass_fields__.keys()
+    kwargs = {k: data[k] for k in known}
+    if not isinstance(kwargs["category"], Product_Category):
+      kwargs["category"] = Product_Category.get_category_by_value(kwargs["category"])
+    obj = cls(**kwargs)
+    return obj
