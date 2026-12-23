@@ -1,0 +1,7 @@
+Status Code
+200 OK                    | Success          | GET, PUT requests that return data
+201 Created               | Resource created | POST requests that create resources
+204 No Content            | Success, no body | DELETE requests
+400 Bad Request           | Invalid input    | Missing required fields, malformed JSON
+404 Not Found             | Resource missing | Product ID doesn't exist
+500 Internal Server Error | Server failure   | Unexpected exceptions

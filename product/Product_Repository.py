@@ -18,6 +18,10 @@ class Product_Save(Protocol):
   async def save(self, product: Product_DS) -> Product_DS:
     ...
 
+class Product_Update(Protocol):
+  async def update(self, product: Product_DS) -> Product_DS:
+    ...
+
 class Product_Delete(Protocol):
   async def delete(self, id: str) -> None:
     ...

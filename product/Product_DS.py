@@ -1,3 +1,4 @@
+from __future__ import annotations
 from dataclasses import dataclass
 from .Product_Category import Product_Category
 
@@ -10,3 +11,7 @@ class Product_DS:
 
   def to_dict(self):
     return self.__dict__
+
+  @classmethod
+  def from_dict(cls, data: dict) -> Product_DS:
+    return cls(**data)
