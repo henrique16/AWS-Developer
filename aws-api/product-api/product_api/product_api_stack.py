@@ -3,7 +3,8 @@ from aws_cdk import (
   Stack,
   aws_lambda,
   aws_apigateway,
-  CfnOutput
+  CfnOutput,
+  aws_dynamodb,
   # aws_sqs as sqs,
 )
 from constructs import Construct
@@ -20,6 +21,19 @@ class ProductApiStack(Stack):
     #     visibility_timeout=Duration.seconds(300),
     # )
 
+    # Set up the DynamoDB table
+    products_table = aws_dynamodb.Table(self, "ProductsTable",
+      table_name="Products",
+      partition_key=aws_dynamodb.Attribute(name="id", type=aws_dynamodb.AttributeType.STRING),
+      billing_mode=aws_dynamodb.BillingMode.PAY_PER_REQUEST
+    )
+    # Set up the global secondary index
+    products_table.add_global_secondary_index(
+      index_name="category-index",
+      partition_key=aws_dynamodb.Attribute(name="category", type=aws_dynamodb.AttributeType.STRING)
+    )
+
+    # Set up the Lambda functions
     runtime = _get_lambda_runtime()
     code = _get_lambda_code()
 
@@ -29,6 +43,8 @@ class ProductApiStack(Stack):
       code=code,
       handler="get_products.handler",
     )
+    # Grant read data permission to the get_products Lambda function
+    products_table.grant_read_data(self.get_products)
 
     self.get_product = aws_lambda.Function(
       self, "GetProduct",
@@ -36,6 +52,8 @@ class ProductApiStack(Stack):
       code=code,
       handler="get_product.handler"
     )
+    # Grant read data permission to the get_product Lambda function
+    products_table.grant_read_data(self.get_product)
 
     self.save_product = aws_lambda.Function(
       self, "SaveProduct",
@@ -43,6 +61,17 @@ class ProductApiStack(Stack):
       code=code,
       handler="save_product.handler"
     )
+    # Grant write data permission to the save_product Lambda function
+    products_table.grant_write_data(self.save_product)
+
+    self.update_product = aws_lambda.Function(
+      self, "UpdateProduct",
+      runtime=runtime,
+      code=code,
+      handler="update_product.handler"
+    )
+    # Grant write data permission to the update_product Lambda function
+    products_table.grant_write_data(self.update_product)
 
     self.delete_product = aws_lambda.Function(
       self, "DeleteProduct",
@@ -58,11 +87,13 @@ class ProductApiStack(Stack):
       handler="options.handler"
     )
 
+    # Set up the API Gateway
     api = aws_apigateway.RestApi(
       self, "ProductsAPI",
       deploy_options=aws_apigateway.StageOptions(stage_name="dev")
     )
 
+    # Set up the resources
     products = api.root.add_resource("products")
     products.add_method("GET", aws_apigateway.LambdaIntegration(self.get_products))
 
@@ -95,6 +126,8 @@ def _bundle_lambda_asset():
   if staging.exists():
     shutil.rmtree(staging)
   staging.mkdir()
+  (staging / "infrastructure").mkdir()
+  (staging / "utils").mkdir()
 
   for handler_file in (product_api_root / "lambda").glob("*.py"):
     print(f"Bundling: {handler_file}")
@@ -113,5 +146,8 @@ def _bundle_lambda_asset():
     staging / "test",
     ignore=shutil.ignore_patterns("__pycache__"),
   )
+
+  shutil.copy2(repo_root / "infrastructure/Product_Repository_DynamoDB.py", staging / "infrastructure/Product_Repository_DynamoDB.py")
+  shutil.copy2(repo_root / "utils/Value_Conversion.py", staging / "utils/Value_Conversion.py")
 
   return str(staging)
