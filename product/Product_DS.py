@@ -10,7 +10,7 @@ class Product_DS:
   category: Product_Category
 
   def to_dict(self):
-    return {**self.__dict__, "category": self.category.get_value()}
+    return {**self.__dict__, "category": self.category.get_value() if self.category else None}
 
   @classmethod
   def from_dict(cls, data: dict) -> Product_DS:
